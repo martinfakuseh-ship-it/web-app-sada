@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SADA explores the sounds and characteristics of Arabic musical instruments.">
+  <title>SADA | Sound Analysis &amp; Diagnostic Assistant</title>
+  <!-- Website styles are stored in a separate file. -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#home" aria-label="SADA home">SADA.</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#instruments">Instruments</a>
+      <a href="#analyzer">Sound Analyzer</a>
+      <a href="#arabic-example">Arabic Example</a>
+      <a href="#workflow">Workflow</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="home-title">
+      <h1 id="home-title">Understand Sound.<br><span>Discover More.</span></h1>
+      <p>
+        SADA is a sound-analysis concept for exploring the acoustic
+        characteristics of Arabic musical instruments and documenting
+        potential sound issues.
+      </p>
+      <a class="button" href="#instruments">Explore Instruments</a>
+    </section>
+
+    <section class="content-section" id="instruments" aria-labelledby="instruments-title">
+      <h2 id="instruments-title">Discover Arabic Instruments</h2>
+      <p class="subtitle">
+        Explore a few traditional instruments and the sounds they are known for.
+        These cards are sample content for the SADA interface.
+      </p>
+
+      <div class="instrument-grid">
+        <article class="card">
+          <div class="icon" aria-hidden="true">🎸</div>
+          <h3>Oud</h3>
+          <p>A traditional string instrument known for its rich, warm tone.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🎼</div>
+          <h3>Qanun</h3>
+          <p>A plucked string instrument with a bright and expressive sound.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🎵</div>
+          <h3>Nay</h3>
+          <p>A traditional reed flute with a distinctive breathy sound.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🥁</div>
+          <h3>Darbuka</h3>
+          <p>A percussion instrument used in many Arabic musical styles.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-section" id="analyzer" aria-labelledby="analyzer-title">
+      <h2 id="analyzer-title">Sound Analyzer Preview</h2>
+      <p class="subtitle">
+        A visual preview of how SADA might present an audio waveform in a future version.
+      </p>
+      <div class="analyzer">
+        <h3>Sample Audio Visualization</h3>
+        <div class="wave" role="img" aria-label="Decorative sample waveform; it is not generated from real audio.">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <p class="demo-note">
+          Prototype only: this waveform is decorative and does not represent a real audio analysis.
+        </p>
+      </div>
+    </section>
+
+    <section class="content-section" id="arabic-example" aria-labelledby="arabic-title">
+      <h2 id="arabic-title">Arabic Instrument Example</h2>
+      <p class="subtitle">This example demonstrates Arabic text with right-to-left direction.</p>
+      <article class="card arabic-card" lang="ar" dir="rtl">
+        <h3>العود العربي</h3>
+        <p>
+          العود آلة موسيقية وترية تقليدية تتميز بصوتها الدافئ،
+          وتُستخدم في أنواع متعددة من الموسيقى العربية.
+        </p>
+      </article>
+    </section>
+
+    <section class="content-section" id="workflow" aria-labelledby="workflow-title">
+      <h2 id="workflow-title">Main User Workflow</h2>
+      <p class="subtitle">
+        This sketch shows the intended journey through the current prototype.
+      </p>
+      <div class="workflow" aria-label="Navigation workflow">
+        <div class="workflow-step">1. Open the SADA homepage</div>
+        <div class="workflow-step">2. Explore the instrument cards</div>
+        <div class="workflow-step">3. View the sound analyzer preview</div>
+      </div>
+      <p class="layout-note">
+        <strong>Layout choices:</strong> The header provides consistent navigation.
+        Instrument cards group related content and automatically adjust to available
+        width. The dark background and gold accent create a consistent visual identity.
+        On narrow screens, navigation can wrap and the cards stack vertically. The
+        Arabic example uses <code>lang="ar"</code> and <code>dir="rtl"</code> so its
+        language and reading direction are identified explicitly.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>SADA &copy; 2026 — Sound Analysis &amp; Diagnostic Assistant</p>
+    <p>Student prototype using sample content; no real audio analysis is performed.</p>
+  </footer>
+</body>
+</html>
