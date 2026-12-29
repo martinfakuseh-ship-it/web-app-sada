@@ -1,0 +1,99 @@
+
+> sada-observations@5.0.0 test
+> node --env-file-if-exists=.env test/verify.js
+
+Node v24.24.0 MongoDB 7.0.14
+SADA ready on http://127.0.0.1:38805
+START pid=75 db=sada_test_6b33e9dade9205a48b935f6f
+GET /api/observations
+HTTP 401 {"error":{"code":"SESSION","message":"Sign in to access observations."}}
+POST /api/session martin 401
+POST /api/session martin 200
+POST /api/observations
+{"instrument":"Oud","date":"2026-12-20","note":"Low strings buzz.","action":"Move the microphone."}
+HTTP 201 {"item":{"instrument":"Oud","date":"2026-12-20","note":"Low strings buzz.","action":"Move the microphone.","status":"Pending","ownerId":"martin","createdAt":"2026-12-29T17:11:54.972Z","updatedAt":"2026-12-29T17:11:54.972Z","_id":"6b33e9da6cb1934816baf1ce"}}
+GET /api/observations/6b33e9da6cb1934816baf1ce
+HTTP 200 {"item":{"_id":"6b33e9da6cb1934816baf1ce","instrument":"Oud","date":"2026-12-20","note":"Low strings buzz.","action":"Move the microphone.","status":"Pending","ownerId":"martin","createdAt":"2026-12-29T17:11:54.972Z","updatedAt":"2026-12-29T17:11:54.972Z"}}
+STOP pid=75 exit=0
+SADA ready on http://127.0.0.1:40029
+START pid=89 db=sada_test_6b33e9dade9205a48b935f6f
+GET /api/observations/6b33e9da6cb1934816baf1ce
+HTTP 401 {"error":{"code":"SESSION","message":"Sign in to access observations."}}
+POST /api/session martin 200
+GET /api/observations/6b33e9da6cb1934816baf1ce
+HTTP 200 {"item":{"_id":"6b33e9da6cb1934816baf1ce","instrument":"Oud","date":"2026-12-20","note":"Low strings buzz.","action":"Move the microphone.","status":"Pending","ownerId":"martin","createdAt":"2026-12-29T17:11:54.972Z","updatedAt":"2026-12-29T17:11:54.972Z"}}
+PASS restart: identical id and every saved field
+PATCH /api/observations/6b33e9da6cb1934816baf1ce
+{"status":"Resolved","action":"Moved the mic back."}
+HTTP 200 {"item":{"_id":"6b33e9da6cb1934816baf1ce","instrument":"Oud","date":"2026-12-20","note":"Low strings buzz.","action":"Moved the mic back.","status":"Resolved","ownerId":"martin","createdAt":"2026-12-29T17:11:54.972Z","updatedAt":"2026-12-29T17:11:55.589Z"}}
+POST /api/observations
+{"instrument":"Nay","date":"2026-12-21","note":"صوت ضعيف"}
+HTTP 201 {"item":{"instrument":"Nay","date":"2026-12-21","note":"صوت ضعيف","status":"Pending","action":"","ownerId":"martin","createdAt":"2026-12-29T17:11:55.601Z","updatedAt":"2026-12-29T17:11:55.601Z","_id":"6b33e9dbb7c89ec6c9dbf00c"}}
+GET /api/observations
+HTTP 200 {"items":[{"_id":"6b33e9dbb7c89ec6c9dbf00c","instrument":"Nay","date":"2026-12-21","note":"صوت ضعيف","status":"Pending","action":"","ownerId":"martin","createdAt":"2026-12-29T17:11:55.601Z","updatedAt":"2026-12-29T17:11:55.601Z"},{"_id":"6b33e9da6cb1934816baf1ce","instrument":"Oud","date":"2026-12-20","note":"Low strings buzz.","action":"Moved the mic back.","status":"Resolved","ownerId":"martin","createdAt":"2026-12-29T17:11:54.972Z","updatedAt":"2026-12-29T17:11:55.589Z"}]}
+GET /api/observations?instrument=Oud&status=Resolved
+HTTP 200 {"items":[{"_id":"6b33e9da6cb1934816baf1ce","instrument":"Oud","date":"2026-12-20","note":"Low strings buzz.","action":"Moved the mic back.","status":"Resolved","ownerId":"martin","createdAt":"2026-12-29T17:11:54.972Z","updatedAt":"2026-12-29T17:11:55.589Z"}]}
+GET /api/observations?instrument=Nay&status=Resolved
+HTTP 200 {"items":[]}
+DELETE /api/observations/6b33e9dbb7c89ec6c9dbf00c
+HTTP 204 [empty body]
+GET /api/observations/6b33e9dbb7c89ec6c9dbf00c
+HTTP 404 {"error":{"code":"NOT_FOUND","message":"Observation not found."}}
+PATCH /api/observations/6b33e9da6cb1934816baf1ce
+{"status":"Done"}
+HTTP 400 {"error":{"code":"INVALID_INPUT","message":"Invalid status."}}
+GET /api/observations/6b33e9da6cb1934816baf1ce
+HTTP 200 {"item":{"_id":"6b33e9da6cb1934816baf1ce","instrument":"Oud","date":"2026-12-20","note":"Low strings buzz.","action":"Moved the mic back.","status":"Resolved","ownerId":"martin","createdAt":"2026-12-29T17:11:54.972Z","updatedAt":"2026-12-29T17:11:55.589Z"}}
+GET /api/observations/bad-id
+HTTP 400 {"error":{"code":"INVALID_INPUT","message":"Expected a 24-digit hexadecimal id."}}
+PATCH /api/observations/6b33e9da6cb1934816baf1ce
+{"_id":"6b33e9da6cb1934816baf1ce"}
+HTTP 400 {"error":{"code":"INVALID_INPUT","message":"Unsupported field or parameter."}}
+PATCH /api/observations/6b33e9da6cb1934816baf1ce
+{}
+HTTP 400 {"error":{"code":"INVALID_INPUT","message":"Supply at least one field."}}
+POST /api/observations
+{"instrument":"Oud","date":"2026-12-20","note":"  ","action":"Move the microphone."}
+HTTP 400 {"error":{"code":"INVALID_INPUT","message":"Note must contain 1 to 500 characters."}}
+POST /api/observations
+{"instrument":"Oud","date":"2026-02-30","note":"Low strings buzz.","action":"Move the microphone."}
+HTTP 400 {"error":{"code":"INVALID_INPUT","message":"Use a valid YYYY-MM-DD date."}}
+GET /api/observations?status=Pending&status=Resolved
+HTTP 400 {"error":{"code":"INVALID_INPUT","message":"status must be a string."}}
+POST /api/observations
+{
+HTTP 400 {"error":{"code":"BAD_REQUEST","message":"Invalid request or JSON."}}
+POST /api/observations
+[17,000-character note]
+HTTP 413 {"error":{"code":"TOO_LARGE","message":"JSON exceeds 16 KiB."}}
+PATCH /api/observations/6b33e9da6cb1934816baf1ce
+{"ownerId":"rana"}
+HTTP 400 {"error":{"code":"INVALID_INPUT","message":"Unsupported field or parameter."}}
+POST /api/session rana 200
+GET /api/observations
+HTTP 200 {"items":[]}
+GET /api/observations/6b33e9da6cb1934816baf1ce
+HTTP 404 {"error":{"code":"NOT_FOUND","message":"Observation not found."}}
+PATCH /api/observations/6b33e9da6cb1934816baf1ce
+{"note":"Other account"}
+HTTP 404 {"error":{"code":"NOT_FOUND","message":"Observation not found."}}
+DELETE /api/observations/6b33e9da6cb1934816baf1ce
+HTTP 404 {"error":{"code":"NOT_FOUND","message":"Observation not found."}}
+POST /api/observations
+{"instrument":"Oud","date":"2026-12-20","note":"Low strings buzz.","action":"Move the microphone."}
+HTTP 401 {"error":{"code":"SESSION","message":"Sign in to access observations."}}
+PASS logout: DELETE /api/session 204, previous cookie rejected
+STOP pid=89 exit=0
+SADA ready on http://127.0.0.1:44207
+START pid=103 db=sada_test_6b33e9dade9205a48b935f6f
+POST /api/session martin 200
+GET /api/observations/6b33e9da6cb1934816baf1ce
+HTTP 200 {"item":{"_id":"6b33e9da6cb1934816baf1ce","instrument":"Oud","date":"2026-12-20","note":"Low strings buzz.","action":"Moved the mic back.","status":"Resolved","ownerId":"martin","createdAt":"2026-12-29T17:11:54.972Z","updatedAt":"2026-12-29T17:11:55.589Z"}}
+PATCH /api/observations/6b33e9da6cb1934816baf1ce
+{"status":"Pending"}
+HTTP 401 {"error":{"code":"SESSION","message":"Sign in to access observations."}}
+PASS expiry: old cookie rejected after 2 seconds, session user null
+INDEX {"v":2,"key":{"ownerId":1,"updatedAt":-1,"_id":-1},"name":"owner_recent"}
+PASS BSON dates and stored document match API
+PASS 30 HTTP checks
+STOP pid=103 exit=0

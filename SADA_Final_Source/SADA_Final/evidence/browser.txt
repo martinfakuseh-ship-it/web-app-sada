@@ -1,0 +1,11 @@
+Chromium 131.0.6778.204
+PASS empty list
+POST /api/observations 201
+PASS reload GET 200 6b33ea08b1a24db3a493b1a9
+PATCH /api/observations/6b33ea08b1a24db3a493b1a9 200
+PASS Tab from Sign out to Add observation rgb(140, 234, 255) solid 3px
+PASS interrupted request kept draft
+POST /api/observations 401
+POST /api/observations 201
+PASS expiry, sign-in and retry. RTL note, 360px without horizontal overflow
+PASS delete 204, Oud retained, logout followed by GET 401
