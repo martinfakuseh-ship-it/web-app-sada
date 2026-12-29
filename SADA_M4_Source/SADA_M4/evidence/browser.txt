@@ -1,0 +1,9 @@
+SADA ready on http://127.0.0.1:3001
+POST http://127.0.0.1:3001/api/observations 201
+GET /api/observations 200 matches POST
+PATCH http://127.0.0.1:3001/api/observations/6b2fecee036c18d876662e26 200
+POST http://127.0.0.1:3001/api/observations 401
+{'error': {'code': 'SESSION', 'message': 'Sign in to access observations.'}}
+POST http://127.0.0.1:3001/api/observations 201
+Browser passed
+MongoDB readback matched PATCH {"_id":"6b2fecee036c18d876662e26","instrument":"Oud","date":"2026-12-26","note":"The low strings buzz in my monitor.","action":"Moved the mic back. The buzz is gone.","status":"Resolved","ownerId":"martin","createdAt":"2026-12-26T16:35:58.822Z","updatedAt":"2026-12-26T16:35:59.173Z"}

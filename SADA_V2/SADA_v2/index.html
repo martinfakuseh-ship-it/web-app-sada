@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SADA | My sound observations</title>
+  <link rel="stylesheet" href="bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <nav class="container d-flex align-items-center justify-content-between" aria-label="Main">
+    <a href="#observations" class="brand" aria-label="SADA observations">
+      <svg width="35" height="36" viewBox="0 0 35 36" aria-hidden="true">
+        <path d="M3 15v6m7-12v18m7-24v30m7-22v14m7-10v6" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      </svg> SADA.
+    </a>
+    <button class="btn gold" id="new">+ Add observation</button>
+  </nav>
+</header>
+<main class="container">
+  <div class="intro">
+    <p class="eyebrow">Personal sound log</p>
+    <h1>My sound observations</h1>
+    <p id="storage">Keep track of what you hear and what to try at the next sound check.</p>
+  </div>
+  <div class="row g-4">
+    <section class="col-lg-7" id="observations" aria-labelledby="listTitle">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h2 class="mb-0" id="listTitle">Observations</h2>
+        <span id="count"></span>
+      </div>
+      <div class="row gx-3 mb-3">
+        <div class="col-6"><label for="filter">Instrument</label>
+          <select class="form-select" id="filter"><option value="">All instruments</option></select>
+        </div>
+        <div class="col-6"><label for="state">Status</label>
+          <select class="form-select" id="state"><option value="">All statuses</option></select>
+        </div>
+      </div>
+      <div id="notice" role="status"></div>
+      <div id="list" class="d-grid gap-3"></div>
+    </section>
+    <section class="col-lg-5" aria-labelledby="formTitle">
+      <form class="card p-3 p-md-4" id="editor">
+        <h2 id="formTitle">Add observation</h2>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-lg-12 col-xl-6">
+            <label for="instrument">Instrument</label>
+            <select id="instrument" class="form-select" required><option value="">Choose one</option></select>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-12 col-xl-6">
+            <label for="date">Date</label>
+            <input id="date" class="form-control" type="date" required>
+          </div>
+          <div class="col-12">
+            <label for="note">Sound observation</label>
+            <textarea id="note" class="form-control" rows="3" dir="auto" required maxlength="500" placeholder="What did you hear?"></textarea>
+          </div>
+          <div class="col-12">
+            <label for="action">Recommended action (optional)</label>
+            <textarea id="action" class="form-control" rows="2" dir="auto" maxlength="300" placeholder="What would you try next?"></textarea>
+          </div>
+          <div class="col-12">
+            <label for="status">Status</label>
+            <select id="status" class="form-select"></select>
+          </div>
+        </div>
+        <div class="d-flex gap-2 mt-4">
+          <button class="btn gold flex-grow-1" id="save">Save observation</button>
+          <button class="btn btn-outline-light" type="button" id="cancel">Clear</button>
+        </div>
+      </form>
+    </section>
+  </div>
+</main>
+<footer class="container my-4">SADA V2 &nbsp; / &nbsp; Practice records only. Changes stay in this browser when storage is available.</footer>
+<template id="record">
+  <article class="card p-3 p-md-4">
+    <div class="d-flex justify-content-between align-items-center">
+      <h3 class="mb-0"></h3><span class="badge rounded-pill"></span>
+    </div>
+    <time></time>
+    <p class="sound"></p>
+    <div class="next"><strong>Next step</strong><p class="mb-0"></p></div>
+    <div class="d-flex gap-2 mt-3">
+      <button class="btn edit">Edit</button>
+      <button class="btn remove">Delete</button>
+    </div>
+  </article>
+</template>
+</body>
+</html>

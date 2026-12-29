@@ -1,0 +1,64 @@
+> sada-observations@3.0.0 test
+> node --env-file-if-exists=.env test/verify.js
+
+Node v24.24.0 MongoDB 7.0.14
+SADA ready on http://127.0.0.1:37407
+START pid=71 db=sada_test_6b2fe3cda62de02f82a93ecf
+POST /api/observations
+{"instrument":"Oud","date":"2026-12-20","note":"Low strings buzz.","action":"Move the microphone."}
+HTTP 201 {"item":{"instrument":"Oud","date":"2026-12-20","note":"Low strings buzz.","action":"Move the microphone.","status":"Pending","createdAt":"2026-12-26T15:57:01.826Z","updatedAt":"2026-12-26T15:57:01.826Z","_id":"6b2fe3cd1ec8b4bc33d1cc01"}}
+GET /api/observations/6b2fe3cd1ec8b4bc33d1cc01
+HTTP 200 {"item":{"_id":"6b2fe3cd1ec8b4bc33d1cc01","instrument":"Oud","date":"2026-12-20","note":"Low strings buzz.","action":"Move the microphone.","status":"Pending","createdAt":"2026-12-26T15:57:01.826Z","updatedAt":"2026-12-26T15:57:01.826Z"}}
+STOP pid=71 exit=0
+SADA ready on http://127.0.0.1:35753
+START pid=85 db=sada_test_6b2fe3cda62de02f82a93ecf
+GET /api/observations/6b2fe3cd1ec8b4bc33d1cc01
+HTTP 200 {"item":{"_id":"6b2fe3cd1ec8b4bc33d1cc01","instrument":"Oud","date":"2026-12-20","note":"Low strings buzz.","action":"Move the microphone.","status":"Pending","createdAt":"2026-12-26T15:57:01.826Z","updatedAt":"2026-12-26T15:57:01.826Z"}}
+PASS restart: identical id and every saved field
+PATCH /api/observations/6b2fe3cd1ec8b4bc33d1cc01
+{"status":"Resolved","action":"Moved the mic back."}
+HTTP 200 {"item":{"_id":"6b2fe3cd1ec8b4bc33d1cc01","instrument":"Oud","date":"2026-12-20","note":"Low strings buzz.","action":"Moved the mic back.","status":"Resolved","createdAt":"2026-12-26T15:57:01.826Z","updatedAt":"2026-12-26T15:57:02.118Z"}}
+POST /api/observations
+{"instrument":"Nay","date":"2026-12-21","note":"صوت ضعيف"}
+HTTP 201 {"item":{"instrument":"Nay","date":"2026-12-21","note":"صوت ضعيف","status":"Pending","action":"","createdAt":"2026-12-26T15:57:02.126Z","updatedAt":"2026-12-26T15:57:02.126Z","_id":"6b2fe3ce3ff8959a423fe5b6"}}
+GET /api/observations
+HTTP 200 {"items":[{"_id":"6b2fe3ce3ff8959a423fe5b6","instrument":"Nay","date":"2026-12-21","note":"صوت ضعيف","status":"Pending","action":"","createdAt":"2026-12-26T15:57:02.126Z","updatedAt":"2026-12-26T15:57:02.126Z"},{"_id":"6b2fe3cd1ec8b4bc33d1cc01","instrument":"Oud","date":"2026-12-20","note":"Low strings buzz.","action":"Moved the mic back.","status":"Resolved","createdAt":"2026-12-26T15:57:01.826Z","updatedAt":"2026-12-26T15:57:02.118Z"}]}
+GET /api/observations?instrument=Oud&status=Resolved
+HTTP 200 {"items":[{"_id":"6b2fe3cd1ec8b4bc33d1cc01","instrument":"Oud","date":"2026-12-20","note":"Low strings buzz.","action":"Moved the mic back.","status":"Resolved","createdAt":"2026-12-26T15:57:01.826Z","updatedAt":"2026-12-26T15:57:02.118Z"}]}
+GET /api/observations?instrument=Nay&status=Resolved
+HTTP 200 {"items":[]}
+DELETE /api/observations/6b2fe3ce3ff8959a423fe5b6
+HTTP 204 [empty body]
+GET /api/observations/6b2fe3ce3ff8959a423fe5b6
+HTTP 404 {"error":{"code":"NOT_FOUND","message":"Observation not found."}}
+PATCH /api/observations/6b2fe3cd1ec8b4bc33d1cc01
+{"status":"Done"}
+HTTP 400 {"error":{"code":"INVALID_INPUT","message":"Invalid status."}}
+GET /api/observations/6b2fe3cd1ec8b4bc33d1cc01
+HTTP 200 {"item":{"_id":"6b2fe3cd1ec8b4bc33d1cc01","instrument":"Oud","date":"2026-12-20","note":"Low strings buzz.","action":"Moved the mic back.","status":"Resolved","createdAt":"2026-12-26T15:57:01.826Z","updatedAt":"2026-12-26T15:57:02.118Z"}}
+GET /api/observations/bad-id
+HTTP 400 {"error":{"code":"INVALID_INPUT","message":"Expected a 24-digit hexadecimal id."}}
+PATCH /api/observations/6b2fe3cd1ec8b4bc33d1cc01
+{"_id":"6b2fe3cd1ec8b4bc33d1cc01"}
+HTTP 400 {"error":{"code":"INVALID_INPUT","message":"Unsupported field or parameter."}}
+PATCH /api/observations/6b2fe3cd1ec8b4bc33d1cc01
+{}
+HTTP 400 {"error":{"code":"INVALID_INPUT","message":"Supply at least one field."}}
+POST /api/observations
+{"instrument":"Oud","date":"2026-12-20","note":"  ","action":"Move the microphone."}
+HTTP 400 {"error":{"code":"INVALID_INPUT","message":"Note must contain 1 to 500 characters."}}
+POST /api/observations
+{"instrument":"Oud","date":"2026-02-30","note":"Low strings buzz.","action":"Move the microphone."}
+HTTP 400 {"error":{"code":"INVALID_INPUT","message":"Use a valid YYYY-MM-DD date."}}
+GET /api/observations?status=Pending&status=Resolved
+HTTP 400 {"error":{"code":"INVALID_INPUT","message":"status must be a string."}}
+POST /api/observations
+{
+HTTP 400 {"error":{"code":"BAD_REQUEST","message":"Invalid request or JSON."}}
+POST /api/observations
+[17,000-character note]
+HTTP 413 {"error":{"code":"TOO_LARGE","message":"JSON exceeds 16 KiB."}}
+INDEX {"v":2,"key":{"updatedAt":-1,"_id":-1},"name":"recent_first"}
+PASS BSON dates and stored document match API
+PASS 20 HTTP checks
+STOP pid=85 exit=0
